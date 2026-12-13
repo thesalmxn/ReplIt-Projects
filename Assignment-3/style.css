@@ -1,0 +1,56 @@
+body{
+  margin: 0;
+}
+.mod{
+  display: none;
+  z-index: 1;
+  width:100vw;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background-color: rgba(0,0,0,0.4);
+  overflow: auto;
+}
+.mod-content{
+  background-color:beige;
+  margin: 20% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+}
+.anime-img{
+  width: 30%;
+  height: 60%;
+}
+.col-md-6{
+  padding: 0;
+}
+button{
+  padding: 0;
+  margin: 0;
+  height: 50vh;
+  width: 50vw;
+}
+@media(max-width: 425px){
+  button{
+    width: 100%;
+  }
+  .mod-img{
+    height: 150px;
+  }
+}
+.mod-img{
+  float: left;
+  height: 200px;
+  width: auto;
+  margin-right: 10px;
+}
+
+.fas{
+  float: right;
+}
+i:hover{
+  cursor: pointer;
+  color: grey;
+}

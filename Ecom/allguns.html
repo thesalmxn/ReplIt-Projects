@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width , initial-scale=1.0">
+	<title>Gun Store</title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+	<link href="https://fonts.googleapis.com/css2?family=Schoolbell&display=swap" rel="stylesheet">
+	
+</head>
+<body>
+	<div class="container">
+		<div class="navbar">
+		<div class="logo">
+			<a href="index.html"><img src="/Images/logo.png" width="125px"></a>
+		</div>
+		<nav>
+			<ul id="MenuItems">
+				<li><a href="index.html">Home</a></li>
+				<li><a href="allguns.html">All-Guns</a></li>
+				<li><a href="about.html">About</a></li>
+                
+        <!--------Login, Sign-up and Help--------->
+
+        <li><a href="#" onclick="openLoginForm()">Login</a></li>
+        <li><a href="#" onclick="openRegForm()">Sign-up</a></li> 
+        <li><a href="#" onclick="openHelpForm()">Contact Us</a></li>		
+			</ul>
+		</nav>
+		<img src="/Images/helmet.png" width="30px" height="30px">
+		<img src="/Images/menu.png" class="menu-icon" onclick="menutoggle()">
+	</div>
+	</div>
+
+  <!--------Login, Sign-up and Help pop-ups--------->
+    
+    <div class="popup-overlay"></div>
+        <div class="popup">
+            <div class="popup-close" onclick="closeLoginForm()">&times;</div>
+                <div class="form">
+                    <div class="avatar">
+                         <img src="/Images/minilogo.png" alt="">
+                    </div>
+                    <div class="header">
+                          LogIn
+                    </div>
+                    <div class="element">
+                         <label for="username">Email</label>
+                         <input type="text" id="username" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$">
+                    </div>
+                    <div class="element">
+                          <label for="password">Password</label>
+                          <input type="password" id="password" required>
+                    </div>
+                    <div class="element">
+                          <button id="login">Login</button>
+                    </div>
+                    <div class="element login-element">
+                        <b onclick="HandleRegForm()" >Register</b>
+                        <b style="padding-left: 180px;" onclick="PassForm()">Forgot Password</b>
+                  </div>
+                </div>
+        </div>
+
+
+        <div class="popup-overlay-reg"></div>
+        <div class="popup-reg">
+            <div class="popup-close-reg" onclick="closeRegForm()">&times;</div>
+                <div class="form">
+                    <div class="avatar">
+                         <img src="/Images/minilogo.png" alt="">
+                    </div>
+                    <div class="header-reg">
+                          Register
+                    </div>
+                    <div class="element-reg">
+                         <label for="username">Email</label>
+                         <input type="text" id="emailreg" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$">
+                    </div>
+                    <div class="element-reg">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="element-reg">
+                        <label for="mobile">Mobile No</label>
+                        <input type="tel" id="mob" required>
+                    </div>
+                    <div class="element-reg">
+                          <label for="password">Password</label>
+                          <input type="password" id="password-reg" required>
+                    </div>
+                    <div class="element-reg">
+                          <button id="register">Register</button>
+                    </div>
+                    <div class="element-reg">
+                        <b onclick="HandleLoginForm()">LogIn</b>
+                        <b style="padding-left: 197px;" onclick="PassForm()">Forgot Password</b>
+                    </div>
+                </div>
+        </div>
+
+        <div class="popup-overlay-help"></div>
+        <div class="popup-help">
+            <div class="popup-close-help" onclick="closeHelpForm()">&times;</div>
+                <div class="form">
+                    <div class="avatar">
+                         <img src="/Images/minilogo.png" alt="">
+                    </div>
+                    <div class="header-help">
+                          Query Form
+                    </div>
+                    <div class="element-help">
+                         <label for="username">Email</label>
+                         <input type="text" id="emailhelp" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$">
+                    </div>
+                    <div class="element-help">
+                          <label for="password">Password</label>
+                          <input type="password" id="password-help" required>
+                    </div>
+                    <div class="element-help">
+                        <label for="subject">Subject</label>
+                        <textarea id="query" name="Query" placeholder="Write your Query here.." style="height:100px; width: 100%;"></textarea>
+                    </div>
+
+                    <div class="element-help">
+                          <button id="helpbtn">Send Query</button>
+                    </div>
+                </div>
+        </div>
+
+
+        <div class="popup-overlay-forgot-pass"></div>
+        <div class="popup-forgot-pass">
+            <div class="popup-close" onclick="closePassForm()">&times;</div>
+                <div class="form">
+                    <div class="avatar">
+                         <img src="/Images/minilogo.png" alt="">
+                    </div>
+                    <div class="header-forgot-pass">
+                          Forgot Password??
+                    </div>
+                    <div class="element-forgot-pass">
+                         <label for="Email">Enter Email</label>
+                         <input type="text" id="forgotpass">
+                    </div>
+                    <div class="element-forgot-pass">
+                          <button id="passreset">Send Reset Link</button>
+                    </div>
+                </div>
+        </div>
+        
+<!--------------------------------------------->
+
+<div class="small-container">
+	<div class="row row-2">
+		<h1 class="title">Gun Store</h1>
+		<select>
+			<option>All Guns</option>
+			<option>Assault Rifles</option>
+			<option>Sniper Rifles</option>
+			<option>Shotguns</option>
+			<option>Melee</option>
+		</select>
+	</div>
+  <h2>Assault Rifles</h2>
+	<div class="row">
+		<div class="col-4">
+      <img src="/Guns/akm.png">
+			<h4>AKM</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-half-o"></i>
+			</div>
+			<p>200 UC</p>
+		</div>
+		<div class="col-4">
+			<img src="/Guns/g36c.png">
+			<h4>G36C</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-half-o"></i>
+				<i class="fa fa-star-o"></i>
+			</div>
+			<p>100 UC</p>
+		</div>
+		<div class="col-4">
+			<img src="/Guns/scar-l.png">
+			<h4>SCAR-L</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-half-o"></i>
+				<i class="fa fa-star-o"></i>
+				<i class="fa fa-star-o"></i>
+			</div>
+			<p>100 UC</p>
+		</div>
+		<div class="col-4">
+			<img src="/Guns/mk47.png">
+			<h4>MK47 Mutant</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-o"></i>
+			</div>
+			<p>50 UC</p>
+		</div>
+	</div>
+  <h2>Sniper Rifles</h2>
+	<div class="row">
+		<div class="col-4">
+			<img src="/Guns/awm.png">
+			<h4>AWM</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-half-o"></i>
+			</div>
+			<p>1000 UC</p>
+		</div>
+		<div class="col-4">
+			<img src="/Guns/kar98k.png">
+			<h4>Kar98k</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-half-o"></i>
+				<i class="fa fa-star-o"></i>
+			</div>
+			<p>500 UC</p>
+		</div>
+		<div class="col-4">
+			<img src="/Guns/m24.png">
+			<h4>M24</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-half-o"></i>
+				<i class="fa fa-star-o"></i>
+				<i class="fa fa-star-o"></i>
+			</div>
+			<p>700 UC</p>
+		</div>
+		<div class="col-4">
+			<img src="/Guns/win94.png">
+			<h4>Win94</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-o"></i>
+			</div>
+			<p>200 UC</p>
+		</div>
+	</div>
+  <h2>Shotguns</h2>
+  <div class="row">
+		<div class="col-4">
+			<img src="/Guns/s12k.png">
+			<h4>S12K</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-half-o"></i>
+			</div>
+			<p>400 UC</p>
+		</div>
+		<div class="col-4">
+			<img src="/Guns/s1897.png">
+			<h4>S1897</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-half-o"></i>
+				<i class="fa fa-star-o"></i>
+			</div>
+			<p>100 UC</p>
+		</div>
+		<div class="col-4">
+			<img src="/Guns/s686.png">
+			<h4>S686</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-half-o"></i>
+				<i class="fa fa-star-o"></i>
+				<i class="fa fa-star-o"></i>
+			</div>
+			<p>150 UC</p>
+		</div>
+		<div class="col-4">
+			<img src="/Guns/sawed-off.png">
+			<h4>SAWED-OFF</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-o"></i>
+			</div>
+			<p>50 UC</p>
+		</div>
+	</div>
+
+  <h2>Melee</h2>
+  <div class="row">
+		<div class="col-4">
+			<img src="/Guns/sickle.png">
+			<h4>Sickle</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-half-o"></i>
+			</div>
+			<p>10 UC</p>
+		</div>
+		<div class="col-4">
+			<img src="/Guns/pan.png">
+			<h4>Pan</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-half-o"></i>
+				<i class="fa fa-star-o"></i>
+			</div>
+			<p>70 UC</p>
+		</div>
+		<div class="col-4">
+			<img src="/Guns/crowbar.png">
+			<h4>Crowbar</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-half-o"></i>
+				<i class="fa fa-star-o"></i>
+				<i class="fa fa-star-o"></i>
+			</div>
+			<p>20 UC</p>
+		</div>
+		<div class="col-4">
+			<img src="/Guns/machete.png">
+			<h4>Machete</h4>
+			<div class="rating">
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star"></i>
+				<i class="fa fa-star-o"></i>
+			</div>
+			<p>30 UC</p>
+		</div>
+	</div>
+  <div class="page-btn">
+			<a href="allguns.html"><span>1</span></a>
+			<a href="allguns.html"><span>2</span></a>
+			<a href="allguns.html"><span>3</span></a>
+			<a href="allguns.html"><span>4</span></a>
+			<a href="allguns.html"><span>&#8594;</span></a>
+	</div>
+</div>
+<!-------Footer -->
+<div class="footer">
+	<div class="container">
+		<div class="row">
+			<div>
+        <h3>Player Unknown's Battle Grounds</h3>
+				<p>Now on your mobile</p>
+        <br>
+				<img src="/Images/logo1.png">
+        <img src="/Images/logo2.png">
+        <img src="/Images/logo3.png">
+			</div>
+			<div class="footer-col-3">
+				<h3>Also play PUBG on</h3>
+				<ul>
+					<li>XBOX one</li>
+					<li>PS4</li>
+					<li>PC</li>
+					<li>MOBILE</li>
+				</ul>
+			</div>
+			<div class="footer-col-4">
+				<h3>Follow Us</h3>
+			  <ul>
+          <li>Twitter</li>
+					<li>Youtube</li>
+					<li>Facebook</li>
+					<li>Instagram</li>
+				</ul>
+			</div>
+		</div>
+		<hr>
+		<p class="copyright">ⓒ 2018-2020 PUBG CORPORATION. All rights reserved.<br>ⓒ 2018-2020 Tencent. All rights reserved.<br>Privacy Policy | Tencent Games User Agreement</p>
+	</div>
+</div>
+<!------------------------Toggle for Menu----------------->
+
+<script src="script.js"></script>
+
+</body>
+</html>

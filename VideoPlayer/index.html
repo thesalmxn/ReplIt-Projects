@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Video Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Video Player</h1>
+  </header>
+
+  <main>
+    <div class="player-container">
+      <video id="video-player" class="video-player" controls></video>
+    </div>
+
+    <div id="video-upload">
+      <label for="video-file">Choose a video:</label>
+      <input type="file" id="video-file" accept="video/*">
+      <button id="upload-video-btn">Upload Video</button>
+    </div>
+
+    <div class="video-controls">
+      <button id="backward-btn" class="control-btn">« 5 sec</button>
+      <button id="play-pause-btn" class="control-btn">▶</button>
+      <button id="forward-btn" class="control-btn">5 sec »</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

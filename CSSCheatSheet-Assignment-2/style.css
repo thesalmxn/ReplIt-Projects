@@ -1,0 +1,92 @@
+body{
+  margin: 0;
+  width: 100%;
+}
+section nav ul li{
+  margin: 0;
+  list-style-type: none;
+  padding-right: 20px;
+  float: right;
+  text-transform: capitalize;
+  text-align: center;
+  padding-top: 10px;
+  font-size: 1.2rem; 
+}
+section nav ul{
+  margin: 0;
+  height: 50px;
+  width: 100% ;
+  background-color: lemonchiffon;
+}
+section nav ul li a{
+  text-decoration: none;
+}
+section nav ul{
+  float: right;
+}
+.inner-list li{
+  list-style-type: none;
+  float: left;
+  padding-right: 10px;
+}
+.inner-list li:last-child{
+  float: none;
+}
+.inner-list li:not(:first-child)::before{
+  content: '| ';
+}
+@media (min-width: 320px) and (max-width: 767px){
+  section .content{
+    width: 100%;
+    float: left;
+  }
+  section .iframes{
+    width: 100%;
+    float: left;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px){
+    section .content{
+    width: 50%;
+    float: left;
+  }
+  section .iframes{
+    width: 50%;
+    float: left;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1439px){
+    section .content{
+    width: 40%;
+    float: left;
+  }
+  section .iframes{
+    width: 60%;
+    float: left;
+  }
+}
+@media (min-width: 1440px) and (max-width: 2559px){
+  section .content{
+    width: 50%;
+    float: left;
+  }
+  section .iframes{
+    width: 50%;
+    float: left;
+  }
+}
+@media (min-width: 2560px){
+  section .content{
+    width: 50%;
+    float: left;
+  }
+  section .iframes{
+    width: 50%;
+    float: left;
+  }
+}
+table,th,td{
+  border-style: solid;
+  border-width: 2px;
+  border-color: skyblue;
+}

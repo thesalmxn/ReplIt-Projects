@@ -1,0 +1,6 @@
+**/.config/
+OnlineFoodDelivery/*.class
+/indexed/main
+/linked/main
+/linked-allocation/main
+/sequential/main
